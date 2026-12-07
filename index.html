@@ -17,7 +17,8 @@
         const { createClient } = supabase;
 
         const client = createClient(supabaseUrl, supabaseKey);
-
+        console.log(document.querySelector('#login'));
+        console.log(document.querySelector('#logout'));
         async function signInWithGithub() {
             const { data, error } = await client.auth.signInWithOAuth({
                 provider: 'github',
