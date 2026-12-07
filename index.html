@@ -5,10 +5,6 @@
     <title>Авторизация через GitHub</title>
 </head>
 <body>
-
-    <button id="log">Just button</button>
-    <button id="logout" style="display: none;">Выйти</button>
-
     <!-- Подключаем Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -24,7 +20,7 @@
             const { data, error } = await client.auth.signInWithOAuth({
                 provider: 'github',
                 options: {
-                    redirectTo: 'ТВОЯ_ССЫЛКА'
+                    redirectTo: 'https://antonssaaa.github.io/Anton-Kulikov-2/'
                 }
             });
 
