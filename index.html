@@ -14,58 +14,37 @@
         const supabaseUrl = 'https://xmqfpuvorcdcbayymycy.supabase.co';
     const supabaseKey = 'sb_publishable_JyH23ycGVfxsfStacSkpJw_34O1PDv1';
 
-        const { createClient } = supabase;
+       const client = supabase.createClient(supabaseUrl, supabaseKey);
 
-        const client = createClient(supabaseUrl, supabaseKey);
-        console.log(document.querySelector('#login'));
-        console.log(document.querySelector('#logout'));
-        async function signInWithGithub() {
-            const { data, error } = await client.auth.signInWithOAuth({
-                provider: 'github',
-                options: {
-                    redirectTo: 'https://antonssaaa.github.io/Anton-Kulikov-2/'
-                }
-            });
+      async function signInWithGithub() {
+        const { data, error } = await client.auth.signInWithOAuth({
+          provider: 'github',
+          options: {
+            redirectTo: 'https://antonssaaa.github.io/Anton-Kulikov-2/',
+          },
+        });
+      }
+      document
+        .querySelector('#login')
+        .addEventListener('click', signInWithGithub);
 
-            if (error) {
-                console.error(error.message);
-            }
+      async function checkLogin() {
+        const authInfo = await client.auth.getSession();
+        const session = authInfo.data.session;
+        document.querySelector('#login').style.display = 'none';
+        document.querySelector('#logout').style.display = 'none';
+        if (session === null) {
+          document.querySelector('#login').style.display = 'inline';
+        } else {
+          document.querySelector('#logout').style.display = 'inline';
         }
-
-        document.querySelector('#login')
-            .addEventListener('click', signInWithGithub);
-
-        async function checkLogin() {
-            const { data, error } = await client.auth.getSession();
-
-            if (error) {
-                console.error(error.message);
-                return;
-            }
-
-            const session = data.session;
-
-            document.querySelector('#login').style.display =
-                session ? 'none' : 'inline';
-
-            document.querySelector('#logout').style.display =
-                session ? 'inline' : 'none';
-        }
-
-        async function signOut() {
-            const { error } = await client.auth.signOut();
-
-            if (error) {
-                console.error(error.message);
-            }
-
-            await checkLogin();
-        }
-
-        document.querySelector('#logout')
-            .addEventListener('click', signOut);
-
+      }
+      checkLogin();
+      async function signOut() {
+        const { error } = await client.auth.signOut();
         checkLogin();
+      }
+      document.querySelector('#logout').addEventListener('click', signOut);
     </script>
 
 </body>
